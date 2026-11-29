@@ -9,7 +9,8 @@ const portfolio = {
   nav: [
     { label: "Home", href: "#", current: true, icon: "star" },
     { label: "About", href: "#about", icon: "person" },
-    { label: "Case Study", href: "#work", icon: "grid" },
+    { label: "Experience", href: "#experience", icon: "grid" },
+    { label: "Case Study", href: "#work", icon: "diamond" },
   ],
 
   socials: [
@@ -103,6 +104,42 @@ const portfolio = {
     ],
   },
 
+  experience: {
+    label: "where I've been",
+    title: "EXPERIENCE",
+    blurb: "A short stop that taught me a lot about shipping under pressure.",
+    roles: [
+      {
+        id: "freelance",
+        number: "01",
+        date: "Sep 2026 — Present",
+        company: "Freelance Developer",
+        title: "Full-Stack Developer",
+        images: ["/exp-freelance/1.png", "/exp-freelance/2.png"],
+        points: [
+          "Worked with 2 B2C brands and developed a secure, all-in-one dashboard for their business.",
+          "Worked with a B2B brand to develop a private storefront and admin-panel dashboard for their business.",
+          "Worked with a local society and developed their dashboard for society management.",
+        ],
+        rotate: "-rotate-2",
+      },
+      {
+        id: "thundermkt",
+        number: "02",
+        date: "Nov 2026 — Present",
+        company: "ThunderMkt Corporation",
+        title: "Full-Stack Developer",
+        images: ["/exp-thunder/1.png", "/exp-thunder/2.png", "/exp-thunder/3.png"],
+        points: [
+          "Developed and deployed 30+ Next.js powered production-grade websites.",
+          "Audited 30+ websites and solved different bugs, UX issues and performed some UX enhancement too.",
+          "Maintained consistent reporting and developed mini tools to automate tasks.",
+        ],
+        rotate: "rotate-2",
+      },
+    ],
+  },
+
   works: {
     label: "explore my work!",
     title: "FEATURED WORKS",
@@ -158,6 +195,7 @@ const portfolio = {
     role: "Full-Stack Developer",
     links: [
       { label: "About", href: "#about" },
+      { label: "Experience", href: "#experience" },
       { label: "Case Study", href: "#work" },
     ],
     copyright: "© 2026 Tarunna Sen",
@@ -192,6 +230,18 @@ export const projectThemes = {
     text: "text-[var(--ca-ink)]",
     muted: "text-[var(--ca-ink)]/85",
     tag: "bg-[var(--ca-ink)] text-white",
+  },
+  green: {
+    bg: "var(--ca-green)",
+    text: "text-white",
+    muted: "text-white/90",
+    tag: "bg-white text-[var(--ca-ink)]",
+  },
+  violet: {
+    bg: "var(--ca-violet)",
+    text: "text-white",
+    muted: "text-white/90",
+    tag: "bg-white text-[var(--ca-ink)]",
   },
 };
 

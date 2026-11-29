@@ -17,7 +17,7 @@ export default function Navbar() {
                 key={item.label}
                 aria-current={item.current ? "page" : undefined}
                 href={item.href}
-                className={`ca-mono flex items-center justify-center gap-2.5 px-5 py-4 text-sm font-bold uppercase leading-none tracking-widest transition-colors ${
+                className={`ca-mono flex items-center justify-center gap-2 px-3 py-4 text-xs font-bold uppercase leading-none tracking-widest transition-colors lg:gap-2.5 lg:px-5 lg:text-sm ${
                   item.current
                     ? "bg-[var(--ca-yellow)] text-white"
                     : "text-[var(--ca-ink)] hover:bg-[var(--ca-cyan)]"

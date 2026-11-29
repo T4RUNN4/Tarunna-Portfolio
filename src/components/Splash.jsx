@@ -17,19 +17,22 @@ function Bubble({ text, className, startDelay }) {
   );
 }
 
-async function waitForFonts(timeoutMs = 4000) {
+async function waitForFonts(timeoutMs = 2500) {
   if (!document.fonts) return;
-  const loads = Promise.all([
-    document.fonts.load("800 48px Handjet"),
-    document.fonts.load('400 24px "Just Me Again Down Here"'),
-    document.fonts.load('700 14px "DM Mono"'),
-    document.fonts.load("600 16px Inter"),
-    document.fonts.ready,
-  ]);
-  await Promise.race([
-    loads,
-    new Promise((resolve) => setTimeout(resolve, timeoutMs)),
-  ]);
+  try {
+    await Promise.race([
+      Promise.all([
+        document.fonts.load("800 48px Handjet"),
+        document.fonts.load('400 24px "Just Me Again Down Here"'),
+        document.fonts.load('700 14px "DM Mono"'),
+        document.fonts.load("600 16px Inter"),
+        document.fonts.ready,
+      ]),
+      new Promise((resolve) => setTimeout(resolve, timeoutMs)),
+    ]);
+  } catch {
+    // shortcut: font load can reject on some mobile browsers, finish splash anyway
+  }
 }
 
 export default function Splash({ onDone }) {
@@ -38,30 +41,39 @@ export default function Splash({ onDone }) {
 
   useEffect(() => {
     let cancelled = false;
+    let finished = false;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const minMs = reduce ? 0 : 1700;
+    // Keep a visible beat even with reduce-motion so mobile still gets the loader
+    const minMs = reduce ? 900 : 1700;
+    const hardMaxMs = 3200;
     const started = performance.now();
+    let waitTimer = 0;
+
+    const finish = () => {
+      if (cancelled || finished) return;
+      finished = true;
+      setLeaving(true);
+      window.setTimeout(() => {
+        if (!cancelled) onDone();
+      }, reduce ? 200 : 450);
+    };
+
+    const hard = window.setTimeout(finish, hardMaxMs);
 
     (async () => {
       await waitForFonts();
-      if (cancelled) return;
-
+      if (cancelled || finished) return;
       const wait = Math.max(0, minMs - (performance.now() - started));
-      window.setTimeout(() => {
-        if (cancelled) return;
-        if (reduce) {
-          onDone();
-          return;
-        }
-        setLeaving(true);
-        window.setTimeout(() => {
-          if (!cancelled) onDone();
-        }, 450);
+      waitTimer = window.setTimeout(() => {
+        window.clearTimeout(hard);
+        finish();
       }, wait);
     })();
 
     return () => {
       cancelled = true;
+      window.clearTimeout(hard);
+      window.clearTimeout(waitTimer);
     };
   }, [onDone]);
 

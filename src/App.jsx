@@ -4,6 +4,7 @@ import Splash from "./components/Splash";
 import Navbar from "./sections/Navbar";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
+import Experience from "./sections/Experience";
 import Works from "./sections/Works";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
@@ -26,6 +27,7 @@ export default function App() {
         <main>
           <Hero ready={ready} />
           <About />
+          <Experience />
           <Works />
           <Contact />
         </main>

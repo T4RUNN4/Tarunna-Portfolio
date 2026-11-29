@@ -23,7 +23,7 @@ function ProjectTab({ project, index }) {
     <div
       className="flex"
       style={{
-        marginLeft: index === 0 ? 0 : `min(calc(${index * 21}% - 72px), calc(100% - 340px))`,
+        marginLeft: index === 0 ? 0 : `clamp(4.5rem, ${index * 22}%, calc(100% - 10rem))`,
       }}
     >
       <span
@@ -59,10 +59,11 @@ function ProjectCard({ project, index }) {
 
   return (
     <motion.article
-      className="ca-project-card lg:sticky lg:top-28"
+      className="ca-project-card sticky top-20 sm:top-24"
+      style={{ zIndex: index + 1 }}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.65, ease }}
     >
       <ProjectTab project={project} index={index} />
@@ -139,7 +140,7 @@ export default function Works() {
         </FadeInView>
       </div>
 
-      <div className="flex flex-col gap-16 px-4 sm:px-8 lg:gap-[12vh] lg:px-20">
+      <div className="flex flex-col gap-14 px-4 sm:px-8 sm:gap-16 lg:gap-[12vh] lg:px-20">
         {works.projects.map((project, index) => (
           <ProjectCard key={project.id} project={project} index={index} />
         ))}

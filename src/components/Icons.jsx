@@ -42,6 +42,13 @@ export function NavIcon({ name }) {
       </svg>
     );
   }
+  if (name === "diamond") {
+    return (
+      <svg viewBox="0 0 24 24" {...strokeProps}>
+        <path d="M12 2l10 10-10 10L2 12z" />
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 24 24" {...strokeProps}>
       <path d="M12 2l10 10-10 10L2 12z" />

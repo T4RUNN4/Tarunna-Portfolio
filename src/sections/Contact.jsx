@@ -91,14 +91,16 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          <a aria-label="Send email" className="group relative block" href={contact.card.href}>
+          <motion.a
+            aria-label="Send email"
+            className="group relative block"
+            href={contact.card.href}
+            whileHover={{ y: -4, scale: 1.01 }}
+            transition={{ duration: 0.25 }}
+          >
             <span aria-hidden className="absolute -left-5 -top-3 z-10 h-6 w-28 -rotate-[8deg] bg-white/60 shadow-[0_1px_3px_rgba(17,18,18,0.15)]" />
             <span aria-hidden className="absolute -right-4 top-8 z-10 h-6 w-24 rotate-[10deg] bg-white/60 shadow-[0_1px_3px_rgba(17,18,18,0.15)]" />
-            <motion.div
-              whileHover={{ y: -4, scale: 1.01 }}
-              transition={{ duration: 0.25 }}
-              className="relative overflow-hidden border-[4px] border-[var(--ca-ink)] bg-[var(--ca-yellow)] px-6 py-10 text-center sm:px-10 sm:py-14"
-            >
+            <div className="relative overflow-hidden border-[4px] border-[var(--ca-ink)] bg-[var(--ca-yellow)] px-6 py-10 text-center sm:px-10 sm:py-14">
               <p className="ca-hand text-2xl text-white sm:text-3xl">{contact.card.eyebrow}</p>
               <p className="ca-display mt-3 text-6xl uppercase tracking-tight text-white sm:text-8xl">
                 {contact.card.title}
@@ -106,8 +108,8 @@ export default function Contact() {
               <p className="ca-mono mt-4 text-sm font-bold uppercase tracking-[0.25em] text-white/80">
                 {contact.card.hint}
               </p>
-            </motion.div>
-          </a>
+            </div>
+          </motion.a>
         </div>
       </div>
     </section>
