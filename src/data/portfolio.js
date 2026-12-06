@@ -46,7 +46,7 @@ const portfolio = {
     label: "my name is",
     name: "TARUNNA",
     notes: [
-      { text: "Made things", color: "var(--ca-purple)", rotate: -4 },
+      { text: "Developed Website", color: "var(--ca-purple)", rotate: -4 },
       {
         text: "Sweat the details",
         lines: ["Sweat the", "details"],
@@ -112,7 +112,7 @@ const portfolio = {
       {
         id: "freelance",
         number: "01",
-        date: "Sep 2026 — Present",
+        date: "Sep 2025 — Present",
         company: "Freelance Developer",
         title: "Full-Stack Developer",
         images: ["/exp-freelance/1.png", "/exp-freelance/2.png"],
