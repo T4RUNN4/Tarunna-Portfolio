@@ -129,14 +129,14 @@ function PolaroidRole({ role, delay = 0 }) {
   return (
     <>
       <motion.article
-        className="flex justify-center"
+        className="flex justify-center px-1 sm:px-0"
         initial={{ opacity: 0, y: 32, rotate: tilt * 2 }}
         whileInView={{ opacity: 1, y: 0, rotate: tilt }}
         whileHover={{ scale: 1.02, rotate: 0, zIndex: 2 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.55, delay, ease }}
       >
-        <div className="relative w-full max-w-md bg-white p-3 pb-4 shadow-[0_6px_18px_rgba(17,18,18,0.22)] sm:p-3.5 sm:pb-5">
+        <div className="relative w-full bg-white p-3.5 pb-5 shadow-[0_6px_18px_rgba(17,18,18,0.22)] sm:p-4 sm:pb-6">
           <span aria-hidden className="absolute -left-4 -top-2 z-10 h-5 w-16 -rotate-[38deg] bg-[var(--ca-cyan)]/70 shadow-[0_1px_3px_rgba(17,18,18,0.15)]" />
           <span aria-hidden className="absolute -right-4 -top-2 z-10 h-5 w-16 rotate-[38deg] bg-[var(--ca-yellow-soft)]/70 shadow-[0_1px_3px_rgba(17,18,18,0.15)]" />
 
@@ -183,20 +183,20 @@ function PolaroidRole({ role, delay = 0 }) {
             )}
           </div>
 
-          <div className="mt-3 px-1 text-center">
-            <p className="ca-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--ca-gray)] sm:text-xs">
+          <div className="mt-4 px-1 text-center sm:px-2">
+            <p className="ca-mono text-xs font-bold uppercase tracking-[0.18em] text-[var(--ca-gray)] sm:text-sm">
               {role.date}
             </p>
-            <h3 className="mt-2 text-xl font-semibold tracking-tight text-[var(--ca-ink)] sm:text-2xl">
+            <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--ca-ink)] sm:text-3xl">
               {role.company}
             </h3>
-            <p className="ca-mono mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--ca-violet)]">
+            <p className="ca-mono mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--ca-violet)] sm:text-sm">
               {role.title}
             </p>
-            <ul className="mt-4 space-y-2 text-left text-sm leading-relaxed text-[var(--ca-ink)]/80">
+            <ul className="mt-5 space-y-2.5 text-left text-base leading-relaxed text-[var(--ca-ink)]/80">
               {role.points.map((point) => (
                 <li key={point} className="flex gap-2.5">
-                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--ca-ink)]" />
+                  <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[var(--ca-ink)]" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -289,7 +289,7 @@ export default function Experience() {
         </FadeInView>
       </div>
 
-      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-12 px-4 sm:gap-14 sm:px-8 md:grid-cols-2 lg:px-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 sm:gap-14 sm:px-8 md:grid-cols-2 lg:gap-16 lg:px-12">
         {experience.roles.map((role, i) => (
           <PolaroidRole key={role.id} role={role} delay={0.08 + i * 0.1} />
         ))}
