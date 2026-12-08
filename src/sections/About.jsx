@@ -18,7 +18,7 @@ function Polaroid({ photo, delay = 0 }) {
       <div className="relative aspect-[4/5] w-full overflow-hidden lg:aspect-auto lg:min-h-0 lg:flex-1">
         <SafeImage
           src={photo.src}
-          alt={photo.caption}
+            alt={`Portrait of Tarunna Sen, ${photo.caption}`}
           className="ca-sharp-media absolute inset-0 h-full w-full object-cover"
           loading="lazy"
           decoding="async"

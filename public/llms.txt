@@ -1,0 +1,24 @@
+# Tarunna Sen
+
+> Personal portfolio of Tarunna Sen, a full-stack developer in Chattogram, Bangladesh. It covers how he builds (User-Crawler POV), his work history, and two product case studies. Published by Tarunna Sen, in English, for people hiring or collaborating with him. Language: en.
+
+## Key Sections
+
+- [Home](https://tarunna-sen.vercel.app/): Name, role, and how to get in touch
+- [About](https://tarunna-sen.vercel.app/#about): Background, skills, and development approach
+- [Experience](https://tarunna-sen.vercel.app/#experience): Freelance and ThunderMkt roles
+- [Case studies](https://tarunna-sen.vercel.app/#work): Featured product work
+
+## Key/Notable Content
+
+- [OLABU](https://tarunna-sen.vercel.app/#work): Case study of a Bangladesh wallboard storefront
+- [Legal Ease](https://tarunna-sen.vercel.app/#work): Case study of a lawyer and client marketplace
+
+## About / Publisher Info
+
+Tarunna Sen is the publisher. This is a personal site, not a company, and it has no separate editorial-policy page.
+
+- [About](https://tarunna-sen.vercel.app/#about)
+- [Email](mailto:tarunnasen@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/tarunna-sen/)
+- [GitHub](https://github.com/T4RUNN4)

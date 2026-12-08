@@ -104,7 +104,7 @@ export default function Hero({ ready = false }) {
               }`}
             >
               <span className="relative h-full w-full overflow-hidden rounded-full">
-                <SafeImage src={f.src} className="ca-sharp-media absolute inset-0 h-full w-full object-cover" decoding="async" />
+                <SafeImage src={f.src} alt="Portrait of Tarunna Sen" className="ca-sharp-media absolute inset-0 h-full w-full object-cover" decoding="async" />
               </span>
             </span>
           </motion.div>

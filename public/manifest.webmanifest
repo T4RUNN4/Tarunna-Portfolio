@@ -1,0 +1,26 @@
+{
+  "name": "Tarunna Sen - Full-Stack Developer",
+  "short_name": "Tarunna Sen",
+  "description": "Full-Stack Developer Portfolio for Tarunna Sen - A developer from Chattogram, Bangladesh",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fdfdfb",
+  "theme_color": "#fdfdfb",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
