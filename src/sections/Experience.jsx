@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import portfolio from "../data/portfolio";
+import portfolio, { imageSize } from "../data/portfolio";
 import SafeImage from "../components/SafeImage";
 import { FadeInView, LetterRevealInView, ease } from "../components/Motion";
 
@@ -117,6 +117,8 @@ function PolaroidRole({ role, delay = 0 }) {
         <SafeImage
           src={role.images[index]}
           alt={alt}
+          width={imageSize[role.images[index]][0]}
+          height={imageSize[role.images[index]][1]}
           zoomable={false}
           className="ca-sharp-media block h-auto w-full"
           loading="eager"
@@ -232,6 +234,8 @@ function PolaroidRole({ role, delay = 0 }) {
                   key={role.images[index]}
                   src={role.images[index]}
                   alt={alt}
+                  width={imageSize[role.images[index]][0]}
+                  height={imageSize[role.images[index]][1]}
                   custom={direction}
                   initial={{ opacity: 0, x: direction * 56 }}
                   animate={{ opacity: 1, x: 0 }}

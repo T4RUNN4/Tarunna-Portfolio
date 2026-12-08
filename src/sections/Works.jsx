@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import portfolio, { projectThemes } from "../data/portfolio";
+import portfolio, { imageSize, projectThemes } from "../data/portfolio";
 import SafeImage from "../components/SafeImage";
 import { ArrowIcon } from "../components/Icons";
 import { FadeInView, LetterRevealInView, ease } from "../components/Motion";
@@ -46,6 +46,8 @@ function ProjectImage({ src, alt, tilt = -2.5 }) {
         <SafeImage
           src={src}
           alt={alt}
+          width={imageSize[src][0]}
+          height={imageSize[src][1]}
           className="ca-project-img block h-auto w-full"
           loading="lazy"
         />

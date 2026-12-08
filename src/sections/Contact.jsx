@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import portfolio from "../data/portfolio";
+import portfolio, { imageSize } from "../data/portfolio";
 import SafeImage from "../components/SafeImage";
 import { FadeInView, LetterRevealInView, ease } from "../components/Motion";
 
@@ -71,6 +71,8 @@ export default function Contact() {
                   <SafeImage
                     src={contact.comment.avatar}
                     alt={contact.comment.author}
+                    width={imageSize[contact.comment.avatar][0]}
+                    height={imageSize[contact.comment.avatar][1]}
                     className="h-full w-full object-cover"
                     loading="lazy"
                   />

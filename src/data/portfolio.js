@@ -217,6 +217,19 @@ const portfolio = {
   },
 };
 
+export const imageSize = {
+  "/Tarunna-2.jpg": [3024, 4032],
+  "/Tarunna-3.jpg": [720, 720],
+  "/Tarunna-web.jpg": [1200, 1600],
+  "/exp-freelance/1.png": [1919, 909],
+  "/exp-freelance/2.png": [1905, 912],
+  "/exp-thunder/1.png": [1909, 916],
+  "/exp-thunder/2.png": [1905, 914],
+  "/exp-thunder/3.png": [1903, 912],
+  "/projects/olabu.png": [1366, 628],
+  "/projects/legal-ease.jpeg": [1365, 621],
+};
+
 export const projectThemes = {
   blue: {
     bg: "var(--ca-blue)",

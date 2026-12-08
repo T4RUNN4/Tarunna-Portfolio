@@ -1,6 +1,6 @@
 ﻿import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import portfolio from "../data/portfolio";
+import portfolio, { imageSize } from "../data/portfolio";
 import SafeImage from "../components/SafeImage";
 import { ArrowIcon } from "../components/Icons";
 import { FadeUp, LetterReveal, ease } from "../components/Motion";
@@ -104,7 +104,14 @@ export default function Hero({ ready = false }) {
               }`}
             >
               <span className="relative h-full w-full overflow-hidden rounded-full">
-                <SafeImage src={f.src} alt="Portrait of Tarunna Sen" className="ca-sharp-media absolute inset-0 h-full w-full object-cover" decoding="async" />
+                <SafeImage
+                  src={f.src}
+                  alt="Portrait of Tarunna Sen"
+                  width={imageSize[f.src][0]}
+                  height={imageSize[f.src][1]}
+                  className="ca-sharp-media absolute inset-0 h-full w-full object-cover"
+                  decoding="async"
+                />
               </span>
             </span>
           </motion.div>
@@ -162,14 +169,15 @@ export default function Hero({ ready = false }) {
             transition={{ duration: 0.7, delay: 0.12, ease }}
             className="relative inline-block"
           >
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label="Hear how to pronounce Tarunna Sen"
-              title="Click to hear pronunciation"
-              className="ca-doodle-box ca-hover-lift relative inline-block w-full max-w-full cursor-pointer border-[3px] px-2 py-1.5 pr-8 text-left sm:w-auto sm:px-8 sm:py-2 sm:pr-8"
-              style={{ borderColor: "var(--ca-orange)" }}
-            >
+            <h1 className="m-0 inline">
+              <button
+                type="button"
+                onClick={toggle}
+                aria-label="Hear how to pronounce Tarunna Sen"
+                title="Click to hear pronunciation"
+                className="ca-doodle-box ca-hover-lift relative inline-block w-full max-w-full cursor-pointer border-[3px] px-2 py-1.5 pr-8 text-left sm:w-auto sm:px-8 sm:py-2 sm:pr-8"
+                style={{ borderColor: "var(--ca-orange)" }}
+              >
               <PronounceBadge playing={playing} />
               <span className="ca-display flex flex-wrap items-center justify-center gap-x-[0.14em] text-[min(14vw,3.4rem)] leading-[0.95] tracking-tight sm:gap-x-[0.22em] sm:text-8xl lg:text-[9.5rem]">
                 <LetterReveal
@@ -187,7 +195,8 @@ export default function Hero({ ready = false }) {
                   className="text-[var(--ca-ink)]/70"
                 />
               </span>
-            </button>
+              </button>
+            </h1>
           </motion.div>
         </div>
 

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import portfolio from "../data/portfolio";
+import portfolio, { imageSize } from "../data/portfolio";
 import SafeImage from "../components/SafeImage";
 import { FadeInView, LetterRevealInView, ease } from "../components/Motion";
 
@@ -18,7 +18,9 @@ function Polaroid({ photo, delay = 0 }) {
       <div className="relative aspect-[4/5] w-full overflow-hidden lg:aspect-auto lg:min-h-0 lg:flex-1">
         <SafeImage
           src={photo.src}
-            alt={`Portrait of Tarunna Sen, ${photo.caption}`}
+          alt={`Portrait of Tarunna Sen, ${photo.caption}`}
+          width={imageSize[photo.src][0]}
+          height={imageSize[photo.src][1]}
           className="ca-sharp-media absolute inset-0 h-full w-full object-cover"
           loading="lazy"
           decoding="async"
