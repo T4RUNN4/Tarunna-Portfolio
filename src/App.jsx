@@ -19,7 +19,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="t-creative-artsy relative min-h-screen">
+    <div className="t-creative-artsy relative min-h-screen w-full overflow-x-clip">
       {showSplash && <Splash onDone={onSplashDone} />}
       <div className="ca-grain pointer-events-none fixed inset-0 z-[1] mix-blend-multiply" aria-hidden />
       <div className="relative z-[2]">

@@ -1,8 +1,58 @@
-﻿import { motion } from "framer-motion";
+﻿import { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import portfolio from "../data/portfolio";
 import SafeImage from "../components/SafeImage";
 import { ArrowIcon } from "../components/Icons";
 import { FadeUp, LetterReveal, ease } from "../components/Motion";
+
+function usePronounce(files) {
+  const audioRef = useRef(null);
+  const [tone, setTone] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
+  const toggle = () => {
+    if (playing && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+      setPlaying(false);
+      return;
+    }
+    const audio = new Audio(files[tone % files.length]);
+    audioRef.current = audio;
+    setPlaying(true);
+    audio.play().catch(() => setPlaying(false));
+    audio.onended = () => {
+      setPlaying(false);
+      setTone((t) => t + 1);
+    };
+  };
+
+  return { playing, toggle };
+}
+
+function PronounceBadge({ playing }) {
+  return (
+    <span
+      aria-hidden
+      className={`ca-pronounce pointer-events-none absolute right-0 -top-4 z-10 flex h-7 w-7 items-center justify-center border-[3px] border-[var(--ca-ink)] bg-[var(--ca-yellow)] text-white shadow-[2px_2px_0_rgba(25,21,16,0.25)] sm:-right-4 sm:-top-4 sm:h-9 sm:w-9 ${
+        playing ? "scale-105" : ""
+      }`}
+    >
+      <span
+        className={`absolute inset-[-4px] border-2 border-[var(--ca-yellow)] opacity-70 ${
+          playing ? "ca-pronounce-ring" : "ca-pronounce-pulse"
+        }`}
+      />
+      <svg viewBox="0 0 24 24" fill="currentColor" className="relative h-3.5 w-3.5 sm:h-4 sm:w-4">
+        {playing ? (
+          <path d="M9 6h2v12H9V6zm4 0h2v12h-2V6z" />
+        ) : (
+          <path d="M4 9v6h3l5 4V5L7 9H4zm12.5 3a4.5 4.5 0 00-2.3-3.9v7.8a4.5 4.5 0 002.3-3.9zm-2.3-8v2.1a6.9 6.9 0 010 11.8V20A9 9 0 0021 12a9 9 0 00-6.8-8z" />
+        )}
+      </svg>
+    </span>
+  );
+}
 
 function NotePill({ note, className = "", style }) {
   return (
@@ -27,9 +77,10 @@ function NotePill({ note, className = "", style }) {
 
 export default function Hero({ ready = false }) {
   const { hero } = portfolio;
+  const { playing, toggle } = usePronounce(hero.pronounce);
 
   return (
-    <section className="ca-grid relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-4 pb-12 pt-4 sm:pb-16">
+    <section className="ca-grid relative flex min-h-[100svh] w-full flex-col justify-center overflow-x-hidden px-3 pb-12 pt-4 sm:px-6 sm:pb-16 lg:px-8">
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
         {hero.floats.map((f, i) => (
           <motion.div
@@ -60,7 +111,7 @@ export default function Hero({ ready = false }) {
         ))}
       </div>
 
-      <div className="relative mx-auto flex max-w-5xl flex-col items-center pt-1 text-center sm:pt-2">
+      <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center pt-1 text-center sm:pt-2">
         <FadeUp ready={ready} delay={0.05} y={16}>
           <div className="flex flex-col items-center text-[var(--ca-ink)]">
             <p className="ca-hand text-2xl sm:text-3xl">{hero.label}</p>
@@ -109,16 +160,34 @@ export default function Hero({ ready = false }) {
             initial={{ opacity: 0, scale: 0.55 }}
             animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.55 }}
             transition={{ duration: 0.7, delay: 0.12, ease }}
-            className="ca-doodle-box relative inline-block border-[3px] px-5 py-1 sm:px-10 sm:py-2"
-            style={{ borderColor: "var(--ca-orange)" }}
+            className="relative inline-block"
           >
-            <LetterReveal
-              text={hero.name}
-              ready={ready}
-              delay={0.2}
-              stagger={0.05}
-              className="ca-display text-[24vw] leading-[0.95] tracking-tight text-[var(--ca-ink)] sm:text-9xl lg:text-[12rem]"
-            />
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label="Hear how to pronounce Tarunna Sen"
+              title="Click to hear pronunciation"
+              className="ca-doodle-box ca-hover-lift relative inline-block w-full max-w-full cursor-pointer border-[3px] px-2 py-1.5 pr-8 text-left sm:w-auto sm:px-8 sm:py-2 sm:pr-8"
+              style={{ borderColor: "var(--ca-orange)" }}
+            >
+              <PronounceBadge playing={playing} />
+              <span className="ca-display flex flex-wrap items-center justify-center gap-x-[0.14em] text-[min(14vw,3.4rem)] leading-[0.95] tracking-tight sm:gap-x-[0.22em] sm:text-8xl lg:text-[9.5rem]">
+                <LetterReveal
+                  text={hero.nameFirst}
+                  ready={ready}
+                  delay={0.2}
+                  stagger={0.045}
+                  className="text-[var(--ca-ink)]"
+                />
+                <LetterReveal
+                  text={hero.nameLast}
+                  ready={ready}
+                  delay={0.2 + hero.nameFirst.length * 0.045}
+                  stagger={0.045}
+                  className="text-[var(--ca-ink)]/70"
+                />
+              </span>
+            </button>
           </motion.div>
         </div>
 
@@ -144,14 +213,14 @@ export default function Hero({ ready = false }) {
           </FadeUp>
         </div>
 
-        <h1 className="mt-10 max-w-4xl text-4xl font-semibold tracking-tight text-[var(--ca-ink)] sm:text-5xl md:text-6xl lg:text-7xl">
+        <p className="mt-10 max-w-3xl text-2xl font-semibold leading-snug tracking-tight text-[var(--ca-ink)]/80 sm:text-3xl md:text-4xl lg:text-5xl">
           {hero.headline.map((word, i) => (
             <motion.span
               key={`${word}-${i}`}
               className="relative mr-[0.28em] inline-block last:mr-0"
-              initial={{ opacity: 0, y: 24 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-              transition={{ duration: 0.5, delay: 0.75 + i * 0.05, ease }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.5, delay: 0.75 + i * 0.045, ease }}
             >
               {i === hero.headlineAccentIndex && (
                 <>
@@ -168,7 +237,7 @@ export default function Hero({ ready = false }) {
               {word}
             </motion.span>
           ))}
-        </h1>
+        </p>
 
         <FadeUp ready={ready} delay={1.15} y={20}>
           <a

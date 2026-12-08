@@ -57,64 +57,68 @@ function ProjectImage({ src, alt, tilt = -2.5 }) {
 function ProjectCard({ project, index }) {
   const theme = projectThemes[project.theme];
 
+  // sticky must stay off the motion node — transform kills position:sticky
   return (
-    <motion.article
+    <article
       className="ca-project-card sticky top-20 sm:top-24"
       style={{ zIndex: index + 1 }}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.65, ease }}
     >
-      <ProjectTab project={project} index={index} />
-
-      <div
-        className="grid grid-cols-1 gap-8 p-6 sm:p-10 lg:min-h-[calc(100vh-14rem)] lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-12 lg:p-14"
-        style={{ backgroundColor: theme.bg }}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease }}
       >
-        <div className="flex flex-col">
-          <span className={`ca-mono inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] ${theme.text}`}>
-            <span className={`h-3 w-3 rounded-full ${theme.text.includes("white") ? "bg-white" : "bg-[var(--ca-ink)]"}`} />
-            {project.date}
-          </span>
-          <h2 className={`mt-6 text-5xl font-semibold tracking-tight sm:text-6xl xl:text-7xl ${theme.text}`}>
-            {project.title}
-          </h2>
-          <p className={`mt-5 max-w-lg text-lg leading-relaxed ${theme.muted}`}>
-            {project.description}
-          </p>
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noreferrer"
-            className={`ca-mono mt-8 inline-flex items-center gap-2.5 self-start border-b-2 pb-1 text-sm font-bold uppercase tracking-[0.2em] transition-opacity hover:opacity-80 ${theme.text}`}
-          >
-            View project
-            <span className="ca-link-arrow inline-flex">
-              <ArrowIcon />
+        <ProjectTab project={project} index={index} />
+
+        <div
+          className="grid grid-cols-1 gap-8 p-6 sm:p-10 lg:min-h-[calc(100vh-14rem)] lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-12 lg:p-14"
+          style={{ backgroundColor: theme.bg }}
+        >
+          <div className="flex flex-col">
+            <span className={`ca-mono inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] ${theme.text}`}>
+              <span className={`h-3 w-3 rounded-full ${theme.text.includes("white") ? "bg-white" : "bg-[var(--ca-ink)]"}`} />
+              {project.date}
             </span>
-          </a>
-          <div className="mt-auto flex flex-wrap gap-2.5 pt-12">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className={`ca-mono ca-hover-pop px-4 pb-2 pt-2.5 text-base font-bold uppercase tracking-wide [clip-path:polygon(0_28%,12%_0,100%_0,100%_100%,0_100%)] ${theme.tag}`}
-              >
-                {tag}
+            <h2 className={`mt-6 text-5xl font-semibold tracking-tight sm:text-6xl xl:text-7xl ${theme.text}`}>
+              {project.title}
+            </h2>
+            <p className={`mt-5 max-w-lg text-lg leading-relaxed ${theme.muted}`}>
+              {project.description}
+            </p>
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noreferrer"
+              className={`ca-mono mt-8 inline-flex items-center gap-2.5 self-start border-b-2 pb-1 text-sm font-bold uppercase tracking-[0.2em] transition-opacity hover:opacity-80 ${theme.text}`}
+            >
+              View project
+              <span className="ca-link-arrow inline-flex">
+                <ArrowIcon />
               </span>
-            ))}
+            </a>
+            <div className="mt-auto flex flex-wrap gap-2.5 pt-12">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className={`ca-mono ca-hover-pop px-4 pb-2 pt-2.5 text-base font-bold uppercase tracking-wide [clip-path:polygon(0_28%,12%_0,100%_0,100%_100%,0_100%)] ${theme.tag}`}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:self-center">
+            <ProjectImage
+              src={project.image}
+              alt={project.title}
+              tilt={index % 2 === 0 ? -2.5 : 2}
+            />
           </div>
         </div>
-
-        <div className="lg:self-center">
-          <ProjectImage
-            src={project.image}
-            alt={project.title}
-            tilt={index % 2 === 0 ? -2.5 : 2}
-          />
-        </div>
-      </div>
-    </motion.article>
+      </motion.div>
+    </article>
   );
 }
 
@@ -140,7 +144,7 @@ export default function Works() {
         </FadeInView>
       </div>
 
-      <div className="flex flex-col gap-14 px-4 sm:px-8 sm:gap-16 lg:gap-[12vh] lg:px-20">
+      <div className="flex flex-col gap-8 px-4 sm:px-8 sm:gap-10 lg:px-20">
         {works.projects.map((project, index) => (
           <ProjectCard key={project.id} project={project} index={index} />
         ))}

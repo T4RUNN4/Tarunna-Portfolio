@@ -44,7 +44,9 @@ const portfolio = {
 
   hero: {
     label: "my name is",
-    name: "TARUNNA",
+    nameFirst: "TARUNNA",
+    nameLast: "SEN",
+    pronounce: ["/voice1.wav", "/voice2.wav"],
     notes: [
       { text: "Developed Website", color: "var(--ca-purple)", rotate: -4 },
       {
@@ -63,11 +65,11 @@ const portfolio = {
     cta: { label: "Contact me", href: "mailto:tarunnasen@gmail.com" },
     floats: [
       {
-        src: "/Tarunna-web.jpg",
+        src: "/Tarunna-2.jpg",
         className: "left-[12%] top-[52%] -rotate-6",
       },
       {
-        src: "/Tarunna-web.jpg",
+        src: "/Tarunna-3.jpg",
         className: "right-[12%] top-[56%] rotate-6",
       },
     ],
@@ -75,8 +77,17 @@ const portfolio = {
 
   about: {
     label: "about me!",
-    title: "what's up",
-    body: "I'm a Full-Stack Developer who loves to make websites that just feels right. ✨ I care about the small details, the edge cases everyone forgets, and shipping work that genuinely makes someone's day easier. 🎨",
+    title: "ABOUT ME",
+    blurb: "Building with a User-Crawler POV — for people first, then for search.",
+    summaryLabel: "Summary",
+    summary:
+      'My development process or method is what I call "User-Crawler POV Development". As a MERN stack developer I have chances to work with both B2B and B2C brands where I worked to build both private dashboard and public storefront. Finally, I love tech, problem-solving and learning. And obviously, my family and video games.',
+    more: [
+      'As a developer, I check every build twice: once as a user, and once as a search crawler. To make sure both experience what I intended them to. I call it "User-Crawler POV Development". In corporate vocabulary (some call it AI slop), that\'s apparently called having a keen eye for detail.',
+      "In my MERN stack developer journey, I've built products for both B2B and B2C brands. When shipping internal business dashboards, I set up proper authentication and authorization, while configuring robots.txt to discourage compliant crawlers from accessing private routes. When shipping public storefronts, I do the exact opposite, optimizing structure, metadata, and crawlability to help search engines discover and understand every product. After every responsive deploy, I check it on my actual phone, not just browser DevTools, to verify the real user experience.",
+      "As a kid, I always loved to play video games. Then one day, it hit me. How are things inside the computer made? Then I started learning programming. Once I stepped into this new world, I discovered the second thing I love most: problem-solving. There's something incredibly satisfying about putting pen to paper, breaking down a problem, and gradually finding a solution. Solving problems always forced me to learn something new. Then finally, I discovered the third thing I love most: learning.",
+      'One thing you may be asking at this point is: where do my family and video games fit in that ranking list of "Things I love most"? Don\'t worry about them, because they are at the 0th position.',
+    ],
     photos: [
       {
         src: "/Tarunna-web.jpg",
